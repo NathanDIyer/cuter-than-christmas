@@ -1,0 +1,246 @@
+.fireButton {
+  background: #bd4020;
+  box-shadow: inset 0 0 0 .08em #ffdf90, inset 0 -.22em #812332,
+    inset 0 .18em #ff8650, 0 .12em var(--ink);
+  text-shadow: 0 .09em #762334;
+}
+#fireHouse {
+  position: absolute;
+  bottom: 23%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+#fire {
+  background: #351866;
+  text-align: center;
+}
+#roofs {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+#fireBack, #firePause, #fireStatus {
+  position: absolute;
+  top: 2.7vh;
+  left: calc(1.6vw + 4.2em);
+}
+#fireBack { padding: 0 .6em; }
+#firePause i {
+  width: .59em;
+  height: .67em;
+  border-inline: .2em solid var(--cream);
+}
+#fireStatus {
+  left: 50%;
+  transform: translateX(-50%);
+  padding-inline: .65em;
+  gap: .6em;
+  white-space: nowrap;
+}
+#hearts, #baubles {
+  color: #ff6878;
+  font-family: system-ui, sans-serif;
+  font-size: .92em;
+  letter-spacing: .1em;
+}
+#baubles { color: var(--gold); }
+#fireHint, #fireIntro p, .fireTouch {
+  paint-order: stroke fill;
+  -webkit-text-stroke: .21em var(--ink);
+  text-shadow: 0 .1em var(--ink);
+}
+#fireHint {
+  position: absolute;
+  top: calc(3.8vh + 2em);
+  inset-inline: 0;
+  color: var(--gold);
+}
+#fireIntro {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 67%, #1c0f35ba);
+}
+#fireIntro h2 {
+  margin: 5vh auto 2vh;
+  color: #fff6d6;
+  font: normal min(6.7vw, 11vh)/.93 Jersey, monospace;
+  letter-spacing: -.018em;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .103em #421b44;
+  text-shadow: 0 .055em #ff9356, 0 .094em #cc3e39, 0 .14em #421b44;
+}
+#fireIntro p {
+  margin: auto;
+  font-size: min(2.55vw, 4.6vh);
+}
+#fireStart {
+  position: absolute;
+  inset: auto 0 2.8vh;
+  display: grid;
+  justify-items: center;
+  gap: 1.6vh;
+}
+#fireLevels, #fireGo { pointer-events: auto; }
+#fireStart .tips { margin: 0; }
+#fireLevels {
+  font-size: min(2.3vw, 4.25vh);
+  padding: .12em .17em .19em;
+  height: auto;
+  background: #311b3c;
+}
+#fireLevels button {
+  border-radius: 5px;
+  padding: .17em .45em .22em;
+  min-width: 4em;
+}
+#fireLevels [aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--gold);
+  box-shadow: inset 0 -.1em #f99d44;
+}
+#fireGo { font-size: min(3.1vw, 5.2vh); }
+.fireTouch { display: none; }
+#fireOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #200f2a85;
+}
+#fireResult {
+  flex-direction: column;
+  height: auto;
+  padding: 0 .65em .77em;
+  gap: .58em;
+  margin-top: 3em;
+  width: min(94vw, 20em);
+  font-size: min(5.1vw, 3.9vh, 32px);
+  background: #372342fa;
+}
+#fireResult canvas {
+  margin-top: -3.3em;
+  height: 5.7em;
+  image-rendering: pixelated;
+}
+#fireResult h2 {
+  margin: 0;
+  color: var(--gold);
+  font: normal 2em/.85 Jersey, monospace;
+}
+#fireResult p { margin: 0; }
+#fireStats { font-size: 1.17em; color: var(--gold); }
+#fireAgain { font-size: 1.23em; }
+@media (any-pointer: coarse) {
+  #fireStart .tips { display: none; }
+  .fireTouch { display: block; font-size: min(4.25vw, 4.3vh); }
+  #fireControls {
+    position: absolute;
+    inset: auto 3vw max(4vh, env(safe-area-inset-bottom));
+    display: flex;
+    gap: 2vw;
+    font-size: clamp(18px, 5.4vmin, 30px);
+    -webkit-text-stroke: 0;
+  }
+  #fireControls button {
+    height: 2.85em;
+    min-width: 2.85em;
+    padding: 0 .52em;
+    touch-action: none;
+    -webkit-touch-callout: none;
+  }
+  #fireControls button:active { background: #88415e; }
+  #fireControls [data-action=up], #fireControls [data-action=down] { background: #9e4330; }
+  #fireControls [data-action=water] { margin-left: auto; background: #215499; }
+  #fireControls [data-action=jump] { background: #146759; }
+}
+@media (any-pointer: coarse) and (max-width: 580px) {
+  #app:not(.fireSideways) #fireControls { font-size: min(4.65vw, 24px); gap: 1.4vw; }
+}
+@media (max-aspect-ratio: 6/5) {
+  #fireIntro h2 { font-size: 9vw; margin-top: max(9vh, 60px); }
+  #fireIntro p { font-size: min(4vw, 4vh); }
+  #fireLevels { font-size: min(4.4vw, 4vh); }
+  #fireGo { font-size: 5.4vw; }
+}
+@media (max-aspect-ratio: 3/4) {
+  #fireIntro h2 { font-size: min(13.5vw, 9.1vh); line-height: .86; max-width: 94vw; margin-bottom: 2.4vh; }
+  #fireIntro p { font-size: 5.3vw; max-width: 80vw; }
+  #fireLevels { font-size: 5.9vw; }
+  #fireGo { font-size: 7.4vw; }
+  #fireStart { bottom: 5vh; gap: 2.1vh; }
+}
+@media (max-width: 580px) {
+  #fireStatus { top: calc(2.7vh + 2.45em); font-size: min(4.4vw, 18px); }
+  #fireHint { top: calc(2.7vh + 4.8em); }
+}
+@media (max-width: 380px) {
+  #fireBack, #firePause { font-size: 4.25vw; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #fireBack, #firePause, #fireStatus { font-size: 15px; }
+  #fireIntro h2 { font-size: min(6vw, 10vh); }
+  #fireStart { grid-template-columns: auto auto; justify-content: center; gap: 1.4vh 2vw; bottom: 2.5vh; }
+  #fireStart .tips, #fireStart .fireTouch { grid-column: 1 / -1; font-size: 4.2vh; margin: 0; }
+  #fireStart .tips { display: flex; }
+  #fireLevels { font-size: 5vh; }
+  #fireGo { font-size: 5.6vh; }
+}
+@media (max-height: 550px) and (orientation: landscape) and (any-pointer: coarse) {
+  #fireStart .tips { display: none; }
+}
+
+/* Phones with portrait rotation lock can still use the full screen sideways. */
+#fireRotate { display: none; }
+@media (orientation: portrait) and (any-pointer: coarse) {
+  #fireRotate {
+    display: flex;
+    position: absolute;
+    top: 2.7vh;
+    left: 52%;
+    padding-inline: .6em;
+    z-index: 2;
+    font-size: min(4.15vw, 18px);
+    height: max(1.94em, 34px);
+  }
+  #app.fireSideways {
+    inset: 0 auto auto 100vw;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    transform: rotate(90deg);
+    transform-origin: 0 0;
+  }
+  .fireSideways #hud, .fireSideways #fireBack, .fireSideways #firePause,
+  .fireSideways #fireRotate, .fireSideways #fireStatus {
+    top: 2.7vw;
+    font-size: clamp(15px, 3.85vw, 22px);
+  }
+  .fireSideways #hud { inset-inline: 2.5vh; }
+  .fireSideways #fireBack, .fireSideways #firePause { left: calc(2.5vh + 4.2em); }
+  .fireSideways #fireRotate { left: auto; right: calc(2.5vh + 4.8em); height: 1.94em; }
+  .fireSideways #fireStatus { left: 50%; }
+  .fireSideways #fireHint { top: calc(3.6vw + 2em); font-size: 4.2vw; }
+  .fireSideways #fireIntro h2 {
+    margin: 12vw auto 1.9vw;
+    max-width: none;
+    font-size: min(7vh, 9vw);
+  }
+  .fireSideways #fireIntro p { max-width: 98%; font-size: min(3.65vh, 4.3vw); }
+  .fireSideways #fireStart {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 1.4vw 2vh;
+    bottom: 2.5vw;
+  }
+  .fireSideways #fireStart .fireTouch { grid-column: 1 / -1; font-size: 4.2vw; }
+  .fireSideways #fireLevels { font-size: 5vw; }
+  .fireSideways #fireGo { font-size: 5.6vw; }
+  .fireSideways #fireControls { inset: auto 4vh 4vw; gap: 2vh; }
+  .fireSideways #fireResult { width: min(88vh, 21em); font-size: 3.8vw; }
+}
+@media (orientation: landscape) and (any-pointer: coarse) {
+  #fireControls { inset-inline: max(3vw, env(safe-area-inset-left)) max(3vw, env(safe-area-inset-right)); }
+}

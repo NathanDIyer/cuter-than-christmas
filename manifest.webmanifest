@@ -1,0 +1,15 @@
+{
+  "name": "Cuter Than Christmas",
+  "short_name": "Cuter Xmas",
+  "description": "Explore Palm Springs at Christmas and collect presents in five arcade games.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#301933",
+  "theme_color": "#341c3a",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

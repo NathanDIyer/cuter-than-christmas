@@ -1,0 +1,961 @@
+@font-face {
+  font-family: Jersey;
+  src: url(assets/jersey.woff2);
+}
+:root {
+  --ink: #301933;
+  --gold: #ffdb72;
+  --cream: #fff3cb;
+  --u: min(1vw, 1.78vh);
+  color: var(--cream);
+  font:
+    clamp(18px, 1.85vw, 38px)/1 Jersey,
+    monospace;
+  background: var(--ink);
+}
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body,
+h1 {
+  margin: 0;
+}
+body {
+  overflow: hidden;
+}
+#app,
+section,
+#sky,
+#stars,
+#roster {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+}
+button:focus-visible {
+  outline: 3px dashed white;
+  outline-offset: 5px;
+}
+button:hover {
+  filter: brightness(1.12);
+}
+button:active {
+  translate: 0 2px;
+}
+[hidden] {
+  display: none !important;
+}
+#sky {
+  background: url(assets/palm-springs.png) center/100% 100% no-repeat;
+}
+#select:after {
+  content: '';
+  position: absolute;
+  inset: 76% 0 0;
+  pointer-events: none;
+  background: linear-gradient(transparent, #220c29aa);
+  z-index: 0;
+}
+header,
+footer,
+.person,
+#townPanel,
+#enter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+header {
+  top: 5.6%;
+  pointer-events: none;
+}
+.title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.3vw;
+}
+h1 {
+  font:
+    normal calc(8.15 * var(--u))/0.92 Jersey,
+    monospace;
+  letter-spacing: -0.02em;
+  color: #fff3ca;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.72vw #5b1931;
+  text-shadow:
+    0 0.34vw #ed6544,
+    0 0.62vw #ac2840,
+    0 0.84vw #461634,
+    0 1vw #461634;
+  filter: drop-shadow(0 0.18vw 0 #411935);
+}
+i {
+  display: inline-block;
+  line-height: 0;
+  width: 1em;
+  height: 1em;
+}
+i svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.title i {
+  width: calc(4.6 * var(--u));
+  height: auto;
+  filter: drop-shadow(0 0.24vw 0 #561530);
+  margin-top: 1vw;
+}
+.title i:last-child {
+  transform: scaleX(-1);
+}
+#location,
+.tips,
+#signs button,
+.label {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.19em var(--ink);
+  text-shadow: 0 0.1em var(--ink);
+}
+#location {
+  font-size: calc(2.1 * var(--u));
+  letter-spacing: 0.18em;
+  margin-top: 1.9vh;
+  color: #ffefb7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1vw;
+}
+#location:before,
+#location:after {
+  content: '';
+  width: 4vw;
+  height: 0.18vw;
+  background: #fff2ba;
+  box-shadow: 0 0.16vw #8a3747;
+}
+#roster {
+  z-index: 1;
+  pointer-events: none;
+}
+.person {
+  width: 17%;
+  bottom: 18.2%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  pointer-events: auto;
+}
+.person canvas {
+  height: calc(10.4 * var(--u));
+  width: auto;
+  position: relative;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 #39173255);
+  transition: height 0.15s;
+}
+.person.selected canvas {
+  height: calc(12.2 * var(--u));
+}
+.shadow {
+  position: absolute;
+  bottom: calc(3.2 * var(--u));
+  width: 50%;
+  height: 1.5vw;
+  background: #3413338c;
+  border-radius: 100%;
+}
+.label {
+  font-size: calc(2.45 * var(--u));
+  height: calc(3.15 * var(--u));
+  margin-top: 1vh;
+  padding: 0 0.65em;
+  line-height: 1.18;
+}
+.selected .label {
+  color: var(--gold);
+}
+.person .arrow {
+  width: calc(2.5 * var(--u));
+  height: auto;
+  visibility: hidden;
+  margin-bottom: 0.8vh;
+  animation: bob 0.8s steps(5) infinite alternate;
+}
+.selected .arrow {
+  visibility: visible;
+}
+@keyframes bob {
+  to {
+    translate: 0 -7px;
+  }
+}
+footer {
+  bottom: 2.3%;
+  z-index: 2;
+}
+.plaque,
+.primary,
+dialog {
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  box-shadow:
+    inset 0 0 0 2px #ffdb9e,
+    0 3px 0 var(--ink),
+    inset 0 -6px #190f2c;
+  background: #35213eee;
+}
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  min-width: 9em;
+  padding: 0.27em 0.8em 0.38em;
+  font-size: max(22px, calc(2.8 * var(--u)));
+  color: #fff4ce;
+  background: #177467;
+  box-shadow:
+    inset 0 0 0 0.08em #ffdf90,
+    inset 0 -0.22em #0a4446,
+    inset 0 0.18em #50b696,
+    0 0.12em var(--ink);
+  text-shadow: 0 0.09em #0d3940;
+}
+.primary:after {
+  content: '';
+  width: 0.36em;
+  height: 0.46em;
+  background: var(--gold);
+  clip-path: polygon(
+    0 0,
+    35% 0,
+    35% 15%,
+    65% 15%,
+    65% 30%,
+    100% 30%,
+    100% 70%,
+    65% 70%,
+    65% 85%,
+    35% 85%,
+    35% 100%,
+    0 100%
+  );
+}
+.tips {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.42em;
+  font-size: max(16px, calc(1.52 * var(--u)));
+  margin-top: 1.8vh;
+}
+kbd {
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9em;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  box-shadow: 0 2px var(--ink);
+  min-width: 1.44em;
+  padding: 0.02em 0.28em;
+}
+b {
+  margin: 0 0.3em;
+  color: var(--gold);
+}
+#hud {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.48em;
+  inset: 2.7vh 1.6vw auto;
+  pointer-events: none;
+  z-index: 4;
+}
+.plaque {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 1.94em;
+  min-width: 1.94em;
+}
+#hud button {
+  pointer-events: auto;
+}
+#score {
+  margin-right: auto;
+  gap: 0.38em;
+  padding: 0 0.45em;
+  min-width: 4.2em;
+}
+#score i {
+  font-size: 1.32em;
+}
+.twinkle {
+  position: absolute;
+  background: #fffbc4;
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    65% 35%,
+    100% 43%,
+    100% 57%,
+    65% 65%,
+    60% 100%,
+    40% 100%,
+    35% 65%,
+    0 57%,
+    0 43%,
+    35% 35%
+  );
+  animation: shine 2.5s infinite steps(6);
+}
+@keyframes shine {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.5;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+#town > canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+#back,
+#mapButton,
+#townPanel {
+  position: absolute;
+  z-index: 2;
+}
+#back,
+#mapButton {
+  top: 2.7vh;
+  padding: 0 0.6em;
+}
+#back {
+  left: calc(1.6vw + 4.8em);
+}
+#mapButton {
+  right: calc(1.6vw + 4.9em);
+}
+#townPanel {
+  bottom: 2.7vh;
+  pointer-events: none;
+}
+#switcher {
+  display: flex;
+  justify-content: center;
+  gap: 0.36em;
+  pointer-events: auto;
+}
+#switcher button {
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 7px;
+  background: #442c51;
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 0 0 2px #ce9281;
+  width: 2.4em;
+  height: 2.4em;
+  padding-top: 0.16em;
+}
+#switcher button.selected {
+  background: #dc8142;
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 0 0 3px #ffe375;
+  translate: 0 -0.25em;
+}
+#switcher canvas {
+  width: 105%;
+  height: auto;
+}
+dialog {
+  color: var(--cream);
+  text-align: center;
+  padding: 1em;
+  background: #361e3b;
+  max-width: 96vw;
+}
+dialog h2,
+dialog p {
+  font-weight: normal;
+  margin: 0 0 0.3em;
+}
+dialog p {
+  margin: 0.42em auto;
+}
+dialog canvas {
+  width: min(590px, 80vw, 77vh);
+  margin-inline: auto;
+  border-radius: 5px;
+  display: block;
+}
+dialog::backdrop {
+  background: #200f2a9c;
+}
+#joystick {
+  position: absolute;
+  width: 104px;
+  height: 104px;
+  border: 3px solid #fff9;
+  border-radius: 50%;
+  background: #23173a66;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#joystick div {
+  position: absolute;
+  inset: 29%;
+  border-radius: 50%;
+  background: #fff4cbcc;
+}
+@media (pointer: coarse) {
+  .tips {
+    display: none;
+  }
+  footer {
+    bottom: 5%;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  #sky {
+    background-size: 125% 100%;
+  }
+  header {
+    top: 12%;
+  }
+  .person {
+    bottom: 21%;
+    width: 20%;
+  }
+  .person canvas {
+    height: 18vw;
+  }
+  .person.selected canvas {
+    height: 20.6vw;
+  }
+  .shadow {
+    bottom: 5vw;
+  }
+  .label {
+    font-size: 4vw;
+    height: 4.5vw;
+  }
+  #location {
+    font-size: 3.6vw;
+  }
+  .person .arrow {
+    width: 5vw;
+  }
+  footer {
+    bottom: 6%;
+  }
+  .primary {
+    font-size: max(24px, 4vw);
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  #sky {
+    background-size: auto 100%;
+  }
+  header {
+    top: 14%;
+  }
+  h1 {
+    white-space: normal;
+    max-width: 80vw;
+    font-size: 16vw;
+    line-height: 0.8;
+    -webkit-text-stroke: 1.25vw #5b1931;
+    text-shadow:
+      0 1vw #c83942,
+      0 2vw #461634;
+  }
+  #location {
+    margin-top: 2.7vh;
+    font-size: 4.8vw;
+  }
+  .title i {
+    width: 8vw;
+  }
+  .person {
+    bottom: 22%;
+  }
+  .person canvas {
+    height: 24vw;
+  }
+  .person.selected canvas {
+    height: 29vw;
+  }
+  .label {
+    font-size: 4.9vw;
+  }
+  .shadow {
+    bottom: 6vw;
+    height: 3vw;
+    width: 77%;
+  }
+  footer {
+    bottom: 8%;
+  }
+  .primary {
+    font-size: 7vw;
+  }
+  #townPanel {
+    bottom: 4%;
+  }
+}
+#touchTip {
+  display: none;
+}
+@media (pointer: coarse) {
+  #touchTip {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 19%;
+    transform: translateX(-50%);
+    padding: 0.28em 0.68em;
+    background: #28152ed9;
+    border-radius: 6px;
+    pointer-events: none;
+    animation: vanish 5s forwards;
+  }
+}
+@keyframes vanish {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #hud,
+  #back,
+  #mapButton {
+    font-size: 15px;
+  }
+  header {
+    top: 3%;
+  }
+  #location {
+    margin-top: 2.5vh;
+  }
+  .person {
+    bottom: 20%;
+  }
+  .tips {
+    display: none;
+  }
+  footer {
+    bottom: 4%;
+  }
+}
+
+.playChoices {
+  display: flex;
+  justify-content: center;
+  gap: 0.55em;
+}
+.skiButton {
+  background: #ba2953;
+  box-shadow: inset 0 0 0 .08em #ffdf90, inset 0 -.22em #741942,
+    inset 0 .18em #f87682, 0 .12em var(--ink);
+  text-shadow: 0 .09em #711436;
+}
+#skiLodge {
+  position: absolute;
+  bottom: 23%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#modal .primary {
+  font-size: min(3.8vw, 3.9vh, 30px);
+}
+#ski {
+  background: #5f5ed4;
+  text-align: center;
+}
+#slope {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+#skiBack, #skiPause, #skiDistance {
+  position: absolute;
+  top: 2.7vh;
+}
+#skiBack, #skiPause {
+  left: calc(1.6vw + 4.8em);
+}
+#skiBack {
+  padding: 0 .6em;
+}
+#skiPause i {
+  width: .59em;
+  height: .67em;
+  border-inline: .2em solid var(--cream);
+}
+#skiDistance {
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 4.5em;
+  padding-inline: .7em;
+}
+#skiIntro {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#skiIntro h2 {
+  margin: 3.2vh auto 1.8vh;
+  color: #fff6d6;
+  font: normal min(6.2vw, 10vh, 96px)/.93 Jersey, monospace;
+  letter-spacing: -.018em;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .095em #421b44;
+  text-shadow: 0 .055em #f75c64, 0 .094em #be2154, 0 .14em #421b44;
+}
+#skiRules, .touchSki {
+  font-size: clamp(17px, min(2.1vw, 3.8vh), 34px);
+  paint-order: stroke fill;
+  -webkit-text-stroke: .21em #301933;
+  text-shadow: 0 .1em #301933;
+}
+#skiStart {
+  position: absolute;
+  inset: auto 0 2.4vh;
+}
+#skiGo {
+  font-size: clamp(22px, min(2.5vw, 4.5vh), 36px);
+  min-width: 8em;
+  pointer-events: auto;
+}
+#skiStart .tips {
+  margin-top: 1.35vh;
+}
+.touchSki {
+  display: none;
+}
+#skiOverlay {
+  position: absolute;
+  inset: 0;
+  background: #200f2a85;
+  display: grid;
+  place-items: center;
+}
+#skiResult {
+  height: auto;
+  width: min(94vw, 19em);
+  margin-top: 2.6em;
+  padding: 0 1em .72em;
+  flex-direction: column;
+  background-color: #36203ff7;
+  font-size: min(5vw, 3.78vh, 32px);
+}
+#skiResult canvas {
+  margin-top: -3.4em;
+  height: 5.25em;
+  image-rendering: pixelated;
+}
+#skiResult h2 {
+  margin: .1em 0 0;
+  color: var(--gold);
+  font: normal 2em/1 Jersey, monospace;
+}
+#skiResult p {
+  margin: .48em auto .76em;
+}
+#skiStats {
+  font-size: 1.26em;
+  color: white;
+}
+#skiRecord {
+  color: var(--gold);
+}
+#skiAgain {
+  font-size: 1.32em;
+}
+#skiExit {
+  margin-top: .65em;
+  padding: .1em .5em;
+}
+@media (pointer: coarse) {
+  .touchSki {
+    display: block;
+    margin-top: 1.4vh;
+  }
+  #skiArrows {
+    position: absolute;
+    inset: auto 6vw 6vh;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  #skiArrows i {
+    width: 6vmin;
+    height: 7vmin;
+    background: #482453b0;
+    clip-path: polygon(0 50%, 55% 0, 55% 30%, 100% 30%, 100% 70%, 55% 70%, 55% 100%);
+  }
+  #skiArrows i + i {
+    transform: scaleX(-1);
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  #skiIntro h2 {
+    margin-top: max(9vh, 66px);
+    font-size: 11vw;
+  }
+  #skiRules {
+    font-size: min(4.6vw, 3.8vh);
+  }
+  #skiStart {
+    bottom: 3.4vh;
+  }
+  footer .primary {
+    font-size: 4.2vw;
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  footer {
+    bottom: 5.5%;
+  }
+  footer .playChoices {
+    flex-direction: column;
+    align-items: center;
+  }
+  footer .primary {
+    font-size: min(6.6vw, 3.8vh);
+    min-width: 10em;
+  }
+  .touchSki {
+    font-size: 5vw;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #skiBack, #skiPause, #skiDistance {
+    font-size: 15px;
+  }
+  #skiIntro h2 {
+    font-size: 6vw;
+  }
+  #skiRules {
+    font-size: 4.7vh;
+  }
+  #skiStart .touchSki {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  #hud, #back, #mapButton, #skiBack, #skiPause, #skiDistance {
+    font-size: 4.25vw;
+  }
+}
+
+#skiChain, #skiTrick, #skiBonus {
+  position: absolute;
+  pointer-events: none;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .19em var(--ink);
+  text-shadow: 0 .1em var(--ink);
+  white-space: nowrap;
+}
+#skiChain {
+  top: calc(2.7vh + 2.48em);
+  left: 1.6vw;
+  width: 6.75em;
+  font-size: clamp(16px, 1.85vw, 38px);
+}
+#skiChain span {
+  font-size: .86em;
+}
+#skiBoost {
+  position: relative;
+  margin-top: .3em;
+  height: 1.1em;
+  background: #523764;
+  border: .1em solid var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+#skiBoost i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: #3fc98a;
+  box-shadow: inset 0 .14em #a6f5cb;
+}
+#skiBoost b {
+  position: absolute;
+  inset: 0;
+  font-size: .74em;
+  font-weight: inherit;
+  line-height: 1.36;
+  text-align: center;
+}
+#skiBoost.rush i {
+  background: repeating-linear-gradient(115deg, #ff3d5a 0 .5em, #ffd23d .5em 1em, #3ddc84 1em 1.5em);
+}
+#skiPips {
+  display: flex;
+  justify-content: center;
+  gap: .19em;
+  margin-bottom: .16em;
+}
+#skiPips i {
+  width: .84em;
+  height: .54em;
+  background: #523764;
+  border: .1em solid var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+#skiPips .filled {
+  background: #ffcd3c;
+  box-shadow: inset 0 .1em #fff8ad, 0 2px var(--ink);
+}
+#skiTrick, #skiBonus {
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(22px, min(2.8vw, 5vh), 40px);
+}
+#skiTrick {
+  top: calc(2.7vh + max(45px, 1.54em));
+}
+#skiTrick.gold, #skiBonus {
+  color: #ffea64;
+}
+#skiMeter {
+  position: relative;
+  height: .38em;
+  width: 5.7em;
+  margin: .36em auto;
+  background: linear-gradient(to right, #ffe448 70%, #872959 70%);
+  border: .08em solid var(--ink);
+  box-shadow: 0 .05em var(--ink);
+}
+#skiMeter i {
+  position: absolute;
+  top: 50%;
+  width: .34em;
+  height: .72em;
+  transform: translate(-50%, -50%);
+  border: .075em solid var(--ink);
+  background: white;
+}
+#skiBonus {
+  bottom: 5.2vh;
+  animation: bonusPop .23s steps(5);
+}
+@keyframes bonusPop {
+  from { transform: translate(-50%, 20%) scale(.75); }
+  70% { transform: translate(-50%, -6%) scale(1.1); }
+}
+#skiBreakdown {
+  margin-top: .38em;
+  font-size: .89em;
+}
+@media (max-width: 520px) {
+  #skiTrick {
+    top: max(17vh, 107px);
+    font-size: 6.5vw;
+  }
+  #skiChain {
+    font-size: min(4.5vw, 18px);
+  }
+  #skiResult {
+    width: 96vw;
+    padding-inline: .46em;
+  }
+  #skiStart .touchSki {
+    font-size: 4.55vw;
+  }
+}
+#skiDistance::before {
+  content: '';
+  width: .58em;
+  height: .58em;
+  border: .075em solid #fff0d3;
+  border-radius: 50%;
+  background: #49da84;
+  margin-right: .42em;
+  flex-shrink: 0;
+}
+#skiDistance[data-rating="1"]::before {
+  background: #478dff;
+  border-radius: 0;
+}
+#skiDistance:is([data-rating="2"], [data-rating="3"])::before {
+  border-radius: 0;
+  background: #120f28;
+  transform: rotate(45deg) scale(.82);
+}
+#skiDistance[data-rating="3"]::before {
+  margin-right: 1.23em;
+  box-shadow: .78em -.78em #120f28, .78em -.78em 0 .075em #fff0d3;
+}
+@media (max-width: 480px) {
+  #skiDistance {
+    padding-inline: .42em;
+    font-size: min(4vw, 17px);
+  }
+}
+
+#skiLean {
+  margin: .18em auto 0;
+  font-size: .76em;
+}
+#skiLean b {
+  color: var(--cream);
+  font-weight: normal;
+  margin: 0 .3em;
+}
+#skiLean[data-move="spin"] b:first-child,
+#skiLean[data-move="flip"] b:nth-child(2),
+#skiLean[data-move="grab"] b:last-child {
+  color: #ffea64;
+  border-bottom: .1em solid currentColor;
+}
+#skiLean .landed::after {
+  content: "";
+  display: inline-block;
+  width: .28em;
+  height: .48em;
+  margin: 0 .13em .08em .25em;
+  border: solid #72ffbd;
+  border-width: 0 .12em .12em 0;
+  transform: rotate(45deg);
+  filter: drop-shadow(1px 1px var(--ink));
+}

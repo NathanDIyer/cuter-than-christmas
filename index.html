@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=contain" />
+    <meta name="theme-color" content="#341c3a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Cuter Xmas" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Cuter Than Christmas • Palm Springs</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+            .catch(error => console.warn('Offline play unavailable', error));
+        });
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="fire.css" />
+    <link rel="stylesheet" href="wrap.css" />
+    <link rel="stylesheet" href="golf.css" />
+    <link rel="stylesheet" href="chop.css" />
+    <script defer src="vendor/three.min.js"></script>
+    <script defer src="town.js"></script>
+    <script defer src="ski-run.js"></script>
+    <script defer src="ski-view.js"></script>
+    <script defer src="ski.js"></script>
+    <script defer src="fire-run.js"></script>
+    <script defer src="fire-view.js"></script>
+    <script defer src="fire.js"></script>
+    <script defer src="wrap-run.js"></script>
+    <script defer src="wrap-view.js"></script>
+    <script defer src="wrap.js"></script>
+    <script defer src="golf-run.js"></script>
+    <script defer src="golf-view.js"></script>
+    <script defer src="golf.js"></script>
+    <script defer src="chop-run.js"></script>
+    <script defer src="chop-view.js"></script>
+    <script defer src="chop.js"></script>
+    <link rel="stylesheet" href="post.css" />
+    <script defer src="assets/world.js"></script>
+    <script defer src="progress.js"></script>
+    <script defer src="post.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main id="app">
+      <section id="select" aria-label="Character selection">
+        <div id="sky"></div>
+        <div id="stars"></div>
+        <header>
+          <div class="title">
+            <i data-icon="holly"></i>
+            <h1>Cuter Than Christmas</h1>
+            <i data-icon="holly"></i>
+          </div>
+          <div id="location">PALM SPRINGS, CA</div>
+        </header>
+        <div id="roster" role="group" aria-label="Choose your character"></div>
+        <footer>
+          <div class="playChoices">
+            <button class="primary" id="play">Play as Red</button>
+            <button class="primary wrapButton" id="wrapChoice">Red’s Wrap Rush</button>
+            <button class="primary skiButton" id="skiChoice">Kasie’s Ski Game</button>
+            <button class="primary golfButton" id="golfChoice">Harrison’s Golf</button>
+            <button class="primary chopButton" id="chopChoice" hidden>Kallie’s Chop Chop</button>
+            <button class="primary fireButton" id="fireChoice">Steve’s Fire Game</button>
+          </div>
+          <div class="tips">
+            <kbd>←</kbd> <kbd>→</kbd> Choose character <b>•</b> <kbd>Enter</kbd> Play
+          </div>
+        </footer>
+      </section>
+      <section id="town" hidden aria-label="Explore Palm Springs">
+        <button id="back" class="plaque">‹ Cast</button>
+        <div id="touchTip">Drag to run</div>
+        <div id="townPanel">
+          <div id="switcher"></div>
+          <div class="tips">
+            <kbd>WASD</kbd> Move <b>•</b> <kbd>1–5</kbd> Switch <b>•</b> <kbd>M</kbd> Map
+          </div>
+        </div>
+        <button id="mapButton" class="plaque">Map</button>
+        <button class="primary wrapButton" id="workshop" hidden>Red’s Wrap Rush</button>
+        <button class="primary skiButton" id="skiLodge" hidden>Kasie’s Ski Game</button>
+        <button class="primary golfButton" id="golfClub" hidden>Harrison’s Golf</button>
+        <button class="primary chopButton" id="lumberMill" hidden>Kallie’s Chop Chop</button>
+        <button class="primary fireButton" id="fireHouse" hidden>Steve’s Fire Game</button>
+        <button class="primary" id="shopDoor" hidden>Gift Shop</button>
+        <button class="primary" id="postDoor" hidden>World Post</button>
+        <div id="joystick" hidden><div></div></div>
+      </section>
+      <section id="wrap" hidden aria-label="Red’s Wrap Rush">
+        <canvas id="porch" aria-label="Wrapping floor. Boxes score 5, 3 or 1 present from top to bottom."></canvas>
+        <button id="wrapBack" class="plaque">‹ Cast</button>
+        <div id="wrapIntro">
+          <h2>Red’s Wrap Rush</h2>
+          <p>Catch every box. Wrap it higher for more presents!</p>
+          <div id="wrapStart">
+            <div class="plaque" id="wrapGuide">
+              <div><canvas data-art="can"></canvas><canvas data-art="boot"></canvas> Dodge junk <b>•</b> <canvas data-art="pirate"></canvas> Beat pirates to boxes</div>
+              <div><canvas data-art="shield"></canvas> One save <b>•</b> <canvas data-art="snow"></canvas> Slow time for 5s</div>
+            </div>
+            <button class="primary" id="wrapGo" disabled>Loading…</button>
+            <div class="tips"><kbd>WASD</kbd> or arrows to run <b>•</b> <kbd>Enter</kbd> Start <b>•</b> <kbd>P</kbd> Pause</div>
+            <div class="wrapTouch">Drag anywhere to run</div>
+          </div>
+        </div>
+        <div id="wrapRace" hidden>
+          <button id="wrapPause" class="plaque" aria-label="Pause wrapping"><i></i></button>
+          <div id="wrapStatus" class="plaque">
+            <canvas data-art="shield" aria-label="Shield ready" hidden></canvas>
+            <span id="wrapSlow" hidden><canvas data-art="snow"></canvas><span></span></span>
+          </div>
+          <div id="wrapStick" hidden><i></i></div>
+        </div>
+        <div id="wrapOverlay" hidden>
+          <div class="plaque" id="wrapResult">
+            <canvas width="192" height="216"></canvas>
+            <h2></h2>
+            <p></p>
+            <div id="wrapStats"></div>
+            <div id="wrapBest"></div>
+            <button class="primary" id="wrapAgain"></button>
+            <button id="wrapExit"></button>
+          </div>
+        </div>
+      </section>
+      <section id="ski" hidden aria-label="Kasie’s Ski Game">
+        <canvas id="slope" aria-label="Downhill ski course"></canvas>
+        <button id="skiBack" class="plaque">‹ Cast</button>
+        <div id="skiIntro">
+          <h2>Kasie’s Ski Game</h2>
+          <div id="skiRules">Dodge trees and rocks. Hop logs and gaps. Trick off ramps!</div>
+          <div id="skiStart">
+            <button class="primary" id="skiGo">Start run</button>
+            <div class="tips"><kbd>←</kbd><kbd>→</kbd> Carve <b>•</b> <kbd>↓</kbd> Dodge <b>•</b> <kbd>Space</kbd> Hop or trick</div>
+            <div class="touchSki">Drag to carve • Swipe to dodge • Tap to hop or trick</div>
+          </div>
+        </div>
+        <div id="skiRace" hidden>
+          <div id="skiDistance" class="plaque"><span>0 m</span></div>
+          <button class="plaque" id="skiPause" aria-label="Pause skiing"><i></i></button>
+          <div id="skiChain">
+            <div id="skiPips"><i></i><i></i><i></i><i></i><i></i></div>
+            <span></span>
+            <div id="skiBoost"><i></i><b>Jingle Rush</b></div>
+          </div>
+          <div id="skiTrick" hidden>
+            <span></span>
+            <div id="skiLean" hidden><b data-type="spin">← Spin</b><b data-type="flip">Flip</b><b data-type="grab">Grab →</b></div>
+            <div id="skiMeter"><i></i></div>
+          </div>
+          <div id="skiBonus" hidden></div>
+          <div class="touchSki" id="skiArrows" aria-hidden="true"><i></i><i></i></div>
+        </div>
+        <div id="skiOverlay" hidden>
+          <div class="plaque" id="skiResult">
+            <canvas width="168" height="200"></canvas>
+            <h2></h2>
+            <p id="skiReason"></p>
+            <div id="skiStats"></div>
+            <div id="skiBreakdown"></div>
+            <p id="skiRecord"></p>
+            <button class="primary" id="skiAgain"></button>
+            <button id="skiExit"></button>
+          </div>
+        </div>
+      </section>
+      <section id="golf" hidden aria-label="Harrison’s Island Golf">
+        <canvas id="range" aria-label="Island Golf. Hold Hit or Space for power. Release to swing. Tap or press Space to drop. Drag or use arrows to glide. Up dives, down climbs. Swipe after dropping to add spin."></canvas>
+        <button id="golfBack" class="plaque">‹ Cast</button>
+        <div id="golfIntro">
+          <h2>Harrison’s Island Golf</h2>
+          <p>Six shots. Glide through stars and land to keep them!</p>
+          <div id="golfStart">
+            <p>Hold for power. Release to hit. Drag to glide, tap to drop and swipe to spin!</p>
+            <button class="primary" id="golfGo" disabled>Loading…</button>
+            <div class="tips"><kbd>Space</kbd> Hit / drop <b>•</b> <kbd>←→</kbd> Steer <b>•</b> <kbd>↑↓</kbd> Dive / climb <b>•</b> <kbd>Q</kbd> <kbd>E</kbd> Spin <b>•</b> <kbd>B</kbd> Backspin</div>
+          </div>
+        </div>
+        <div id="golfPlay" hidden>
+          <button class="plaque" id="golfPause" aria-label="Pause golf"><i></i></button>
+          <div id="golfStatus" class="plaque"><span></span><b>•</b><span></span><b id="glideStars" aria-label="Stars collected"></b></div>
+          <div id="golfControls">
+            <div id="golfHint" role="status"></div>
+            <div id="glideControls">
+              <div id="golfSpin" class="plaque" role="group" aria-label="Roll spin">
+                <button data-spin="-1" aria-label="Left spin">Left</button>
+                <button id="golfBrake" aria-label="Backspin">Backspin</button>
+                <button data-spin="1" aria-label="Right spin">Right</button>
+              </div>
+              <button class="primary" id="glideAction">Hit</button>
+            </div>
+          </div>
+        </div>
+        <div id="golfOverlay" hidden>
+          <div id="golfResult" class="plaque">
+            <canvas width="192" height="216"></canvas>
+            <h2></h2>
+            <p></p>
+            <div id="golfCard" aria-label="Presents by shot"></div>
+            <div id="golfBest"></div>
+            <button class="primary" id="golfAgain"></button>
+            <button id="golfExit"></button>
+          </div>
+        </div>
+      </section>
+      <section id="chop" hidden aria-label="Kallie’s Chop Chop">
+        <canvas id="yard" aria-label="Lumber yard. Swipe or press an arrow key to cut each log the way its arrow points as the ring closes."></canvas>
+        <button id="chopBack" class="plaque">‹ Cast</button>
+        <div id="chopIntro">
+          <h2>Kallie’s Chop Chop</h2>
+          <p>Chop the way the arrow points when the ring hits the glow!</p>
+          <div id="chopStart">
+            <button class="primary" id="chopGo" disabled>Loading…</button>
+            <div class="tips"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> Chop <b>•</b> <kbd>Enter</kbd> Start <b>•</b> <kbd>P</kbd> Pause</div>
+            <div class="chopTouch">Swipe anywhere to chop</div>
+          </div>
+        </div>
+        <div id="chopRace" hidden>
+          <button id="chopPause" class="plaque" aria-label="Pause chopping"><i></i></button>
+          <div id="chopStatus" class="plaque"><span id="chopCount"></span><span id="chopSpare" hidden>★ Free miss</span></div>
+          <div id="chopBanner" role="status" hidden></div>
+        </div>
+        <div id="chopOverlay" hidden>
+          <div class="plaque" id="chopResult">
+            <canvas></canvas>
+            <h2></h2>
+            <p></p>
+            <div id="chopStats"></div>
+            <div id="chopBest"></div>
+            <button class="primary" id="chopAgain"></button>
+            <button id="chopExit"></button>
+          </div>
+        </div>
+      </section>
+      <section id="fire" hidden aria-label="Steve’s Rooftop Rescue">
+        <canvas id="roofs" aria-label="Steve’s rooftop route"></canvas>
+        <button id="fireBack" class="plaque">‹ Cast</button>
+        <button id="fireRotate" class="plaque" aria-pressed="false">Sideways</button>
+        <div id="fireIntro">
+          <h2>Steve’s Rooftop Rescue</h2>
+          <p>Smother the chimney fires, drop down for surprises and find 3 golden ornaments!</p>
+          <div id="fireStart">
+            <div class="plaque" id="fireLevels" role="group" aria-label="Difficulty">
+              <button>Easy</button><button>Medium</button><button>Hard</button>
+            </div>
+            <button id="fireGo" class="primary" disabled>Loading…</button>
+            <div class="tips"><kbd>←</kbd><kbd>→</kbd> Move <b>•</b> <kbd>↑</kbd><kbd>↓</kbd> Climb, enter chimneys <b>•</b> <kbd>Space</kbd> Jump <b>•</b> <kbd>X</kbd> Water, hold to run</div>
+            <div class="fireTouch">◀ ▶ Run • ▲ ▼ Climb, enter chimneys • Hold Jump to leap higher</div>
+          </div>
+        </div>
+        <div id="fireRace" hidden>
+          <button class="plaque" id="firePause" aria-label="Pause rescue"><i></i></button>
+          <div id="fireStatus" class="plaque"><span id="hearts"></span><span id="baubles"></span><span id="fireCount"></span></div>
+          <div id="fireHint"></div>
+          <div id="fireControls" class="fireTouch">
+            <button class="plaque" data-action="left" aria-label="Run left">◀</button>
+            <button class="plaque" data-action="right" aria-label="Run right">▶</button>
+            <button class="plaque" data-action="up" aria-label="Climb up">▲</button>
+            <button class="plaque" data-action="down" aria-label="Climb down">▼</button>
+            <button class="plaque" data-action="water">Water</button>
+            <button class="plaque" data-action="jump">Jump</button>
+          </div>
+        </div>
+        <div id="fireOverlay" hidden>
+          <div id="fireResult" class="plaque">
+            <canvas width="256" height="256"></canvas>
+            <h2></h2>
+            <p></p>
+            <div id="fireStats"></div>
+            <button class="primary" id="fireAgain"></button>
+            <div><button id="fireMenu">Change level</button><b>•</b><button id="fireExit"></button></div>
+          </div>
+        </div>
+      </section>
+      <div id="hud">
+        <button class="plaque" id="score" aria-label="Total presents and World Post">
+          <i data-icon="gift"></i><span>0</span>
+        </button>
+        <div id="shortcuts">
+          <button id="postShortcut">World Post</button>
+          <button id="shopShortcut">Gift Shop</button>
+        </div>
+        <button id="sound" class="plaque" aria-label="Mute sound"><i data-icon="sound"></i></button>
+        <button id="full" class="plaque" aria-label="Full screen"><i data-icon="full"></i></button>
+      </div>
+      <dialog id="modal"></dialog>
+      <dialog id="post" aria-label="Christmas progress">
+        <nav>
+          <button data-page="world">World Post</button>
+          <button data-page="shop">Gift Shop</button>
+          <button data-page="records">Raw scores</button>
+          <button id="postClose" aria-label="Close">×</button>
+        </nav>
+        <div id="postPage"></div>
+        <div id="savingNote" hidden>Storage is off. Progress lasts until you reload.</div>
+      </dialog>
+    </main>
+  </body>
+</html>

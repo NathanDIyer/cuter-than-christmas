@@ -1,0 +1,22 @@
+World Post • map credits
+
+The 2.4 billion goal is a rounded game target. Country weights use 2023 under-18
+population estimates from UN DESA, Population Division, World Population
+Prospects 2024 via UNICEF Data (CC BY-NC 3.0 IGO).
+https://data.unicef.org/how-many/how-many-children-under-18-are-in-the-world/
+https://creativecommons.org/licenses/by-nc/3.0/igo/
+
+Made with Natural Earth. Public domain coastlines and populated places.
+https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/
+Country weights are normalized across represented areas. Within each, POP_MAX
+weights regional stops. These fictional routes include surrounding communities.
+Red dots indicate simulated deliveries. No individual children are tracked.
+
+To rebuild, download these inputs into one directory and run
+python3 tools/pack-world.py /path/to/directory
+pop.csv
+https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,DM,1.0/.DM_POP_U18.?format=csv&startPeriod=2023&endPeriod=2023
+cities.json
+https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_populated_places.geojson
+ne_110m_land.json
+https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson
