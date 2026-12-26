@@ -61,6 +61,8 @@ if ('serviceWorker' in navigator) {
     <link rel="stylesheet" href="golf.css" />
     <link rel="stylesheet" href="chop.css" />
     <script defer src="vendor/three.min.js"></script>
+    <script defer src="city-map.js"></script>
+    <script defer src="city-frames.js"></script>
     <script defer src="town.js"></script>
     <script defer src="ski-run.js"></script>
     <script defer src="ski-view.js"></script>
@@ -113,10 +115,15 @@ if ('serviceWorker' in navigator) {
       </section>
       <section id="town" hidden aria-label="Explore Palm Springs">
         <button id="back" class="plaque">‹ Cast</button>
-        <div id="touchTip">Drag to run</div>
+        <div id="touchTip">Drag to walk or drive</div>
+        <div id="streetName" aria-live="polite">Palm Springs</div>
+        <div id="carControls"><button id="driveButton" class="plaque" title="E or Enter to drive; E to hop out" hidden>Drive</button><button id="honkButton" class="plaque" title="H or Space to honk" hidden>Honk</button></div>
         <div id="townPanel">
           <div id="switcher"></div>
-          <div class="tips">
+          <div class="tips" id="driveTips" hidden>
+            <kbd>WASD</kbd> Drive <b>•</b> <kbd>H</kbd> Honk <b>•</b> <kbd>E</kbd> Hop out
+          </div>
+          <div class="tips" id="walkTips">
             <kbd>WASD</kbd> Move <b>•</b> <kbd>1–5</kbd> Switch <b>•</b> <kbd>M</kbd> Map
           </div>
         </div>

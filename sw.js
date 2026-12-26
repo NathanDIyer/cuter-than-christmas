@@ -1,8 +1,10 @@
-const revision = '4cff6cd681741883';
+const revision = 'ccf9948f5a87ebbe';
 const files = [
   "index.html",
   "manifest.webmanifest",
   "game.js",
+  "city-map.js",
+  "city-frames.js",
   "town.js",
   "style.css",
   "progress.js",
@@ -33,6 +35,12 @@ const files = [
   "fire-view.js",
   "fire.js",
   "fire.css",
+  "assets/roadster.png",
+  "assets/cruiser.png",
+  "assets/city-homes.png",
+  "assets/city-shops-a.png",
+  "assets/city-shops-b.png",
+  "assets/city-extras.png",
   "assets/icon-180.png",
   "assets/icon-192.png",
   "assets/icon-512.png",

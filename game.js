@@ -195,6 +195,8 @@ function loadImage(file) {
 }
 const atlas = loadImage('players'),
   images = ['props', 'buildings', 'south'].map(loadImage);
+const cityImages = Object.fromEntries([...new Set(Object.values(CITY_FRAMES).map(f => f.sheet))]
+  .map(sheet => [sheet, loadImage(sheet.replace(/^assets\//, '').replace(/\.png$/, ''))]));
 // Awaiting this retries a failed atlas. A missing font falls back to the browser's own.
 const loaded = {
   then: (done, failed) =>
@@ -305,9 +307,9 @@ async function start() {
   $('#play').textContent = 'Loading…';
   let artLoaded = false;
   try {
-    await Promise.all([loaded, ...images.map((img) => img.decode())]);
+    await Promise.all([loaded, ...images.map((img) => img.decode()), ...Object.values(cityImages).map(img => img.decode())]);
     artLoaded = true;
-    town ??= createTown({ drawActor, keys, collect, images });
+    town ??= createTown({ drawActor, keys, collect, images, cityImages, tone });
     playing = true;
     $('#select').hidden = true;
     $('#town').hidden = false;
@@ -458,6 +460,8 @@ function showMap() {
 $('#play').onclick = start;
 $('#back').onclick = leave;
 $('#mapButton').onclick = showMap;
+$('#driveButton').onclick = () => town?.toggleCar();
+$('#honkButton').onclick = () => town?.honk();
 let minigame;
 function exitGame() {
   minigame = null;
@@ -545,6 +549,10 @@ onkeydown = (e) => {
       start();
     }
   } else {
+    if (key === 'e') town.toggleCar();
+    if (key === 'h' || key === ' ') town.honk();
+    if (key === 'enter' && !e.target.closest('button') &&
+      ![town.atLodge,town.atWorkshop,town.atLumberMill,town.atGolfClub,town.atFirehouse,town.atShop,town.atPost].some(Boolean)) town.toggleCar();
     if (key === 'escape') leave();
     if (key === 'm') showMap();
     if (key === 'enter' && !e.target.closest('button')) {

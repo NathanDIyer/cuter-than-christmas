@@ -959,3 +959,21 @@ dialog::backdrop {
   transform: rotate(45deg);
   filter: drop-shadow(1px 1px var(--ink));
 }
+
+/* Driving controls reserve the upper row; storefront actions remain above the cast. */
+#streetName { position:absolute; top:84px; left:50%; transform:translateX(-50%); padding:4px 12px;
+  font-size:20px; border-radius:5px; background:#35223ed9; color:#fff1c8; pointer-events:none; white-space:nowrap; }
+#carControls { position:absolute; right:3vw; bottom:16%; display:flex; gap:10px; z-index:3; }
+#carControls button { font-size:26px; padding:8px 16px; min-height:52px; height:auto; }
+#driveButton { background:#177467; }
+#honkButton { background:#ba2953; }
+@media(max-width:480px) {
+  #streetName { top:76px; font-size:18px; }
+  #carControls { bottom:13.5%; }
+  #carControls button { font-size:22px; min-height:46px; padding:6px 12px; }
+}
+@media(max-height:550px) and (orientation:landscape) {
+  #streetName { top:58px; font-size:18px; }
+  #carControls { bottom:5%; right:16px; }
+  #carControls button { font-size:20px; min-height:44px; }
+}
