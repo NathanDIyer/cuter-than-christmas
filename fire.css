@@ -138,26 +138,54 @@
   .fireTouch { display: block; font-size: min(4.25vw, 4.3vh); }
   #fireControls {
     position: absolute;
-    inset: auto 3vw max(4vh, env(safe-area-inset-bottom));
+    inset: auto 6vw max(4vmin, env(safe-area-inset-bottom));
     display: flex;
-    gap: 2vw;
+    align-items: center;
+    gap: 3vmin;
     font-size: clamp(18px, 5.4vmin, 30px);
     -webkit-text-stroke: 0;
   }
-  #fireControls button {
-    height: 2.85em;
-    min-width: 2.85em;
-    padding: 0 .52em;
+  #fireStick, #fireControls button {
+    border-radius: 50%;
     touch-action: none;
     -webkit-touch-callout: none;
   }
-  #fireControls button:active { background: #88415e; }
-  #fireControls [data-action=up], #fireControls [data-action=down] { background: #9e4330; }
-  #fireControls [data-action=water] { margin-left: auto; background: #215499; }
-  #fireControls [data-action=jump] { background: #146759; }
-}
-@media (any-pointer: coarse) and (max-width: 580px) {
-  #app:not(.fireSideways) #fireControls { font-size: min(4.65vw, 24px); gap: 1.4vw; }
+  #fireStick {
+    position: relative;
+    width: clamp(104px, 31vmin, 164px);
+    aspect-ratio: 1;
+    background: #281337a8;
+    box-shadow: inset 0 0 0 2px #ffeabaab, 0 0 0 3px #301933bd;
+  }
+  #fireStick svg { display: block; width: 100%; pointer-events: none; }
+  #fireStick div {
+    position: absolute;
+    inset: 31%;
+    background: #e44c41;
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--cream), inset 0 6px #ff9562, inset 0 -7px #95223d, 0 3px var(--ink);
+    pointer-events: none;
+  }
+  #fireStick.running {
+    color: var(--gold);
+    box-shadow: inset 0 0 0 4px var(--gold), 0 0 0 3px var(--ink);
+  }
+  #fireControls button {
+    width: 3.85em;
+    height: 3.85em;
+    background: #14745b;
+    box-shadow: inset 0 0 0 2px var(--cream), inset 0 7px #48b78b, inset 0 -8px #103847, 0 3px var(--ink);
+  }
+  #fireControls [data-action=water] {
+    margin-left: auto;
+    margin-top: 6vmin;
+    width: 3.4em;
+    height: 3.4em;
+    background: #166594;
+    box-shadow: inset 0 0 0 2px var(--cream), inset 0 7px #39a9bf, inset 0 -8px #213969, 0 3px var(--ink);
+  }
+  #fireControls button:active { filter: brightness(1.35); }
 }
 @media (max-aspect-ratio: 6/5) {
   #fireIntro h2 { font-size: 9vw; margin-top: max(9vh, 60px); }
@@ -238,7 +266,7 @@
   .fireSideways #fireStart .fireTouch { grid-column: 1 / -1; font-size: 4.2vw; }
   .fireSideways #fireLevels { font-size: 5vw; }
   .fireSideways #fireGo { font-size: 5.6vw; }
-  .fireSideways #fireControls { inset: auto 4vh 4vw; gap: 2vh; }
+  .fireSideways #fireControls { inset: auto 4vh 4vw; }
   .fireSideways #fireResult { width: min(88vh, 21em); font-size: 3.8vw; }
 }
 @media (orientation: landscape) and (any-pointer: coarse) {

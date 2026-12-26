@@ -1,4 +1,4 @@
-const revision = '13f2e5ef310978e3';
+const revision = '4cff6cd681741883';
 const files = [
   "index.html",
   "manifest.webmanifest",
@@ -62,11 +62,16 @@ const cacheName = prefix + revision;
 const urls = files.map(file => new URL(file, scope).href);
 const index = new URL('index.html', scope).href;
 
-// Install a complete release before switching versions. Let open games finish on the old one.
+// Activate only after the entire release is available. Each page reloads at the cast.
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache =>
-    cache.addAll(urls.map(url => new Request(url, { cache: 'no-cache' })))
-  ));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    // Keep older CDN copies of the controls and HTML out of the new cache.
+    await cache.addAll(urls.map(url => new Request(
+      /\.(html|js|css)$/.test(url) ? url + '?v=' + revision : url, { cache: 'no-cache' }
+    )));
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -83,6 +88,6 @@ self.addEventListener('fetch', event => {
   if (event.request.mode === 'navigate') url.search = '';
   const key = url.href === scope ? index : url.href;
   if (!urls.includes(key)) return;
-  event.respondWith(caches.open(cacheName).then(cache => cache.match(key))
+  event.respondWith(caches.open(cacheName).then(cache => cache.match(key, { ignoreSearch: true }))
     .then(hit => hit || fetch(event.request)));
 });

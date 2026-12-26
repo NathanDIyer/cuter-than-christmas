@@ -31,6 +31,8 @@ function createFireGame({ $, tone, collect, begin, showPayout, props, exit }) {
   const go = $('#fireGo'), again = $('#fireAgain');
   const rotate = $('#fireRotate');
   const touchControls = matchMedia('(any-pointer: coarse)');
+  const stick = $('#fireStick'), knob = stick.lastElementChild;
+  let stickId = null, horizontal = 0, climb = 0, sprint = false;
   const held = new Map();
   // As in Mario, one button both fires and runs. Shift runs without firing.
   const controls = { a: 'left', d: 'right', arrowleft: 'left', arrowright: 'right',
@@ -40,6 +42,7 @@ function createFireGame({ $, tone, collect, begin, showPayout, props, exit }) {
   // `hitch` briefly freezes the action on a stomp.
   let hitch = 0, song = 0, beat = 0, wait = 0;
   function letGo() {
+    centerStick();
     held.clear();
     run?.release();
   }
@@ -220,6 +223,40 @@ function createFireGame({ $, tone, collect, begin, showPayout, props, exit }) {
     if (action === 'jump') run.jump();
     if (action === 'water') run.shoot();
   }
+  function centerStick() {
+    stickId = null;
+    horizontal = climb = 0;
+    sprint = false;
+    stick.classList.remove('running');
+    knob.style.transform = '';
+  }
+  function steer(e) {
+    if (e.pointerId !== stickId) return;
+    const box = stick.getBoundingClientRect(), radius = box.width / 2;
+    let x = (e.clientX - box.left) / radius - 1;
+    let y = (e.clientY - box.top) / radius - 1;
+    if ($('#app').classList.contains('fireSideways')) [x, y] = [y, -x];
+    // Ignore thumb drift near center and near each axis, but allow deliberate diagonals.
+    horizontal = Math.abs(x) > Math.max(.17, Math.abs(y) * .6) ? Math.sign(x) : 0;
+    climb = Math.abs(y) > Math.max(.22, Math.abs(x) * .7) ? -Math.sign(y) : 0;
+    // Leave a little slack so a steady run doesn't flicker back to walking.
+    sprint = !!horizontal && Math.abs(x) >= (sprint ? .55 : .68);
+    stick.classList.toggle('running', sprint);
+    const scale = radius / Math.max(1, Math.hypot(x, y) / .64);
+    knob.style.transform = 'translate(' + x * scale + 'px,' + y * scale + 'px)';
+  }
+  stick.onpointerdown = e => {
+    e.preventDefault();
+    if (stickId !== null) return;
+    stickId = e.pointerId;
+    stick.setPointerCapture(stickId);
+    steer(e);
+  };
+  stick.onpointermove = steer;
+  stick.onpointerup = stick.onpointercancel = stick.onlostpointercapture = e => {
+    if (e.pointerId === stickId) centerStick();
+  };
+  stick.oncontextmenu = e => e.preventDefault();
   for (const btn of document.querySelectorAll('#fireControls button')) {
     btn.onpointerdown = e => {
       e.preventDefault();
@@ -245,7 +282,7 @@ function createFireGame({ $, tone, collect, begin, showPayout, props, exit }) {
       choose(level + (controls[key] === 'left' ? -1 : 1));
   }
   function routeHint(s) {
-    const p = s.player, press = touchControls.matches ? 'Press ▼' : 'Press ↓';
+    const p = s.player, press = touchControls.matches ? 'Slide down' : 'Press ↓';
     if (s.travel) return '';
     if (p.chain > 1) return p.chain + ' in a row!';
     if (s.room) {
@@ -263,7 +300,7 @@ function createFireGame({ $, tone, collect, begin, showPayout, props, exit }) {
     const lookout = s.ladders.find(l => !l.rescue && p.roof === l.top);
     if (lookout?.roof === s.roofs[0]) {
       if (level > 0) return 'Run and jump at the edge!';
-      return touchControls.matches ? 'Hold ▶ to follow the presents!' : 'Hold Shift + → to follow the presents!';
+      return touchControls.matches ? 'Push all the way right to follow the presents!' : 'Hold Shift + → to follow the presents!';
     }
     if (lookout) return level > 0 ? 'Hop for the high present!' : 'Hold ↓ to climb down';
     if (p.roof && approachingLadder()) return 'Hold ↑ to climb!';
@@ -286,13 +323,12 @@ function createFireGame({ $, tone, collect, begin, showPayout, props, exit }) {
     if (!view) return;
     if (mode === 'running') {
       const actions = [...held.values()];
-      const dir = Number(actions.includes('right')) - Number(actions.includes('left'));
-      // There is no spare thumb for a run button on a phone, so touch always runs.
-      const touch = [...held.keys()].some(id => typeof id === 'number');
-      const vertical = Number(actions.includes('up')) - Number(actions.includes('down'));
+      const dir = horizontal || Number(actions.includes('right')) - Number(actions.includes('left'));
+      const vertical = climb || Number(actions.includes('up')) - Number(actions.includes('down'));
       const frozen = Math.min(hitch, dt);
       hitch -= frozen;
-      run.update(dt - frozen, dir, touch || actions.includes('water') || actions.includes('run'), vertical);
+      const keyboardRun = held.has('x') || held.has('f') || actions.includes('run');
+      run.update(dt - frozen, dir, sprint || keyboardRun, vertical);
       music(dt);
       status();
       if (run.state.status === 'lost') result('lost');

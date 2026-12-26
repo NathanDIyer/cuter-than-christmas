@@ -13,12 +13,47 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
     <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-            .catch(error => console.warn('Offline play unavailable', error));
-        });
+// Inlined by build-pages.cjs so the offline copy can check for new releases too.
+if ('serviceWorker' in navigator) {
+  const workers = navigator.serviceWorker;
+  let controlled = !!workers.controller;
+  let pending = false;
+  function reloadAtCast() {
+    if (!pending || document.hidden || document.readyState !== 'complete') return;
+    if (document.querySelector('#select[hidden], dialog[open]') || launching || celebration) return;
+    pending = false;
+    location.reload();
+  }
+  workers.addEventListener('controllerchange', () => {
+    // The initial install claims the page that just loaded. Only reload on upgrades.
+    if (controlled && workers.controller) pending = true;
+    controlled = !!workers.controller;
+    reloadAtCast();
+  });
+  window.addEventListener('load', async () => {
+    const observer = new MutationObserver(reloadAtCast);
+    for (const el of document.querySelectorAll('#select, dialog')) {
+      observer.observe(el, { attributeFilter: ['hidden', 'open'] });
+    }
+    reloadAtCast();
+    try {
+      const reg = await workers.register('./sw.js', { updateViaCache: 'none' });
+      function check() {
+        if (document.hidden) return;
+        reloadAtCast();
+        // Offline or intermittent connections can retry next time.
+        if (!reg.installing) reg.update().catch(() => {});
       }
+      document.addEventListener('visibilitychange', check);
+      window.addEventListener('online', check);
+      window.addEventListener('pageshow', e => { if (e.persisted) check(); });
+      setInterval(check, 5 * 60 * 1000);
+      if (controlled) check();
+    } catch (error) {
+      console.warn('Offline play unavailable', error);
+    }
+  });
+}
     </script>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="fire.css" />
@@ -253,7 +288,7 @@
             </div>
             <button id="fireGo" class="primary" disabled>Loading…</button>
             <div class="tips"><kbd>←</kbd><kbd>→</kbd> Move <b>•</b> <kbd>↑</kbd><kbd>↓</kbd> Climb, enter chimneys <b>•</b> <kbd>Space</kbd> Jump <b>•</b> <kbd>X</kbd> Water, hold to run</div>
-            <div class="fireTouch">◀ ▶ Run • ▲ ▼ Climb, enter chimneys • Hold Jump to leap higher</div>
+            <div class="fireTouch">Slide to walk, farther to run • ↑ ↓ Climb or enter chimneys • Hold Jump to leap higher</div>
           </div>
         </div>
         <div id="fireRace" hidden>
@@ -261,11 +296,13 @@
           <div id="fireStatus" class="plaque"><span id="hearts"></span><span id="baubles"></span><span id="fireCount"></span></div>
           <div id="fireHint"></div>
           <div id="fireControls" class="fireTouch">
-            <button class="plaque" data-action="left" aria-label="Run left">◀</button>
-            <button class="plaque" data-action="right" aria-label="Run right">▶</button>
-            <button class="plaque" data-action="up" aria-label="Climb up">▲</button>
-            <button class="plaque" data-action="down" aria-label="Climb down">▼</button>
-            <button class="plaque" data-action="water">Water</button>
+            <div id="fireStick" role="group" aria-label="Joystick. Slide left or right to walk, farther to run. Slide up or down to climb.">
+              <svg aria-hidden="true" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M42 17l8-9 8 9zM42 83l8 9 8-9zM17 42l-9 8 9 8zM83 42l9 8-9 8z"/>
+              </svg>
+              <div></div>
+            </div>
+            <button class="plaque" data-action="water" aria-label="Fire water">Fire</button>
             <button class="plaque" data-action="jump">Jump</button>
           </div>
         </div>
