@@ -87,6 +87,7 @@ function createSkiView(canvas, sprites, sky, props, tricks) {
   function reset() {
     gifts = lean = lastZ = 0;
     sparkleTime = -1;
+    wall = -0.35;
     lightUntil = misses = 0;
     light = false;
     // Prepaint the snow shapes once. Dense mogul fields can have dozens
@@ -668,8 +669,8 @@ function createSkiView(canvas, sprites, sky, props, tricks) {
       const reach = w * (0.3 + 0.45 * t);
       const x = w / 2 + side * reach * Math.cos(a),
         y = horizon + reach * 0.8 * sin(a);
-      const length = w * 0.045 * (0.4 + t);
-      const thick = max(1, unit * 0.003);
+      const length = w * 0.08 * (0.4 + t);
+      const thick = max(2, unit * 0.0055);
       poly(
         [
           [x, y],
@@ -677,7 +678,7 @@ function createSkiView(canvas, sprites, sky, props, tricks) {
           [x + side * length * Math.cos(a), y + length * 0.8 * sin(a) + thick],
           [x, y + thick],
         ],
-        s.turbo ? ['#ffdd3d', '#ff7bb0', '#7df0d6'][i % 3] : '#ffffffb0',
+        s.turbo ? ['#ffdd3d', '#ff7bb0', '#7df0d6'][i % 3] : y > horizon + h * 0.05 ? '#8facea90' : '#ffffffb0',
       );
     }
   }
@@ -999,7 +1000,7 @@ function createSkiView(canvas, sprites, sky, props, tricks) {
     }
     if (!intro) wind(s);
     skier(s, crash, intro);
-    if (!intro) avalanche(s, crash, max(0, min(0.1, elapsed)));
+    if (!intro) avalanche(s, crash, max(0, min(0.1, elapsed || 0)));
     for (let i = 0; i < (light ? 24 : 68); i++) {
       const t = (hash(i) + time * (0.04 + hash(-i) * 0.1)) % 1;
       const x = hash(i * 3) * w + sin(i + 6 * t) * 12;

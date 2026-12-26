@@ -54,6 +54,7 @@ function createSkiGame({ $, tone, collect, begin, showPayout, props, exit }) {
 
   function show(next) {
     mode = next;
+    canvas.style.transform = '';
     held.clear();
     pointer = null;
     run?.steer(0);
